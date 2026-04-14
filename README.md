@@ -1,156 +1,131 @@
-# React 模板项目
+# MiniGram
 
-基于 Create React App + TypeScript + Tailwind CSS + React Router + Ant Design + Axios 的前端模板，包含常用目录结构、路由配置、环境变量与代理。
+基于 [Taro 4](https://docs.taro.zone/) + React + TypeScript 的多端小程序项目，支持微信小程序、抖音小程序与 H5，使用 [Taro UI](https://taro-ui.jd.com/) 作为组件示例。
 
 ## 技术栈
 
-| 依赖           | 说明           |
-| -------------- | -------------- |
-| React 19       | UI 框架        |
-| TypeScript 4.9 | 类型安全       |
-| Tailwind CSS 3 | 原子化 CSS     |
-| React Router 7 | 路由           |
-| Ant Design 6   | UI 组件库      |
-| Axios          | HTTP 请求      |
-| day.js         | 日期处理       |
+| 依赖 | 说明 |
+| --- | --- |
+| Taro 4.2 | 多端统一开发与构建 |
+| React 18 | UI 框架 |
+| TypeScript 5 | 类型检查 |
+| Webpack 5 | 构建（`@tarojs/webpack5-runner`） |
+| Sass | 样式（`src/**/*.scss`） |
+| Taro UI 3 | 组件库示例 |
+| dayjs | 日期处理（`src/utils`） |
+
+## 环境要求
+
+- Node.js（建议使用当前 LTS）
+- 微信/抖音小程序：安装对应开发者工具；将「项目目录」指向本仓库构建产物目录（见下文）
 
 ## 快速开始
 
 ```bash
-# 安装依赖
 npm install
 # 或
 pnpm install
-
-# 启动开发服务器
-npm start
 ```
 
-> **重要：** 本项目所有依赖版本已精确锁定，团队成员必须使用 `npm ci` 安装依赖，禁止使用 `npm install`，以防止依赖版本漂移和供应链安全风险。
+按目标端启动开发（监听编译）：
 
-访问 [http://localhost:3000](http://localhost:3000)。
+| 目标 | 命令 |
+| --- | --- |
+| 微信小程序 | `npm run dev:weapp` |
+| 抖音小程序 | `npm run dev:tt` |
+| H5 | `npm run dev:h5` |
 
-## 依赖管理规范
+编译输出目录为 `dist/<端类型>/`，例如微信小程序为 `dist/weapp/`。
 
-- 所有依赖版本使用精确版本号（不带 `^` 或 `~`），由 `.npmrc` 中的 `save-exact=true` 保障
-- 新增依赖使用 `npm install <pkg>`，安装后检查 `package.json` 确认版本号无前缀
-- 升级依赖需明确指定版本：`npm install <pkg>@<version>`
+- **微信**：用微信开发者工具打开仓库根目录（`project.config.json` 中 `miniprogramRoot` 指向 `./dist/weapp/`）。
+- **抖音**：工具中打开项目，根目录需与 `project.tt.json` 中 `miniprogramRoot`（`./dist/tt/`）一致。
+
+修改代码后若未自动刷新，可在开发者工具中重新编译或重启 `dev:*` 命令。
+
+## npm 脚本
+
+| 命令 | 说明 |
+| --- | --- |
+| `npm run dev:weapp` | 微信小程序开发模式（watch） |
+| `npm run build:weapp` | 微信小程序生产构建 |
+| `npm run dev:tt` | 抖音小程序开发模式（watch） |
+| `npm run build:tt` | 抖音小程序生产构建 |
+| `npm run dev:h5` | H5 开发模式（watch），默认见终端输出端口 |
+| `npm run build:h5` | H5 生产构建 |
 
 ## 项目结构
 
 ```
+config/                 # Taro 构建配置（index / dev / prod）
 src/
-├── api/              # API 请求
-│   ├── request.ts    # axios 实例、拦截器
-│   ├── demoApi.ts    # 示范用 CRUD 接口
+├── api/                # 网络层
+│   ├── request.ts      # 基于 Taro.request 的封装、Token、错误提示
+│   ├── demoApi.ts      # 示例接口
 │   └── index.ts
-├── components/       # 通用组件
-├── constants/        # 全局常量
-├── hooks/            # 自定义 Hooks
-├── pages/            # 页面
-│   ├── Home.tsx
-│   └── About.tsx
-├── router/           # 路由
-│   └── routes.tsx
-├── utils/            # 工具函数
-│   ├── formatDate.ts
-│   └── index.ts
-├── App.tsx
-├── index.tsx
-├── index.css          # Tailwind CSS 入口
-├── react-app-env.d.ts # TypeScript 类型声明
-└── setupProxy.js      # 开发环境代理
+├── components/         # 通用组件
+├── constants/          # 常量（含 API 基址等）
+├── hooks/              # 自定义 Hooks
+├── pages/              # 页面（每页一个目录 + index.config.ts）
+│   ├── index/
+│   └── about/
+├── utils/              # 工具函数
+├── app.tsx             # 应用入口
+├── app.config.ts       # 全局配置、页面路由列表
+├── app.scss
+└── ...
+project.config.json   # 微信小程序工程配置
+project.tt.json         # 抖音小程序工程配置
+global.d.ts             # 全局类型（含 `TARO_APP_*` 等）
 ```
 
-## 命令
+路径别名：`@/*` 映射到 `src/*`（见 `tsconfig.json`）。
 
-| 命令              | 说明                       |
-| ----------------- | -------------------------- |
-| `npm ci`          | 安装依赖（推荐）           |
-| `npm start`       | 开发模式，默认 3000 端口   |
-| `npm run build`   | 生产构建，输出到 `build/`  |
-| `npm run eject`   | 弹出 CRA 配置（不可逆）   |
+## 新增页面
 
-## 环境配置
+1. 在 `src/pages/<name>/` 下添加 `index.tsx`、`index.scss`，按需添加 `index.config.ts`（页面级导航栏等）。
+2. 在 [`src/app.config.ts`](src/app.config.ts) 的 `pages` 数组中注册页面路径，例如 `'pages/<name>/index'`。
+3. 使用 `Taro.navigateTo` / `redirectTo` 等跳转，url 与 `pages` 中路径一致（如 `/pages/about/index`）。
 
-按启动命令加载对应 `.env.*`：
+## 环境变量
 
-| 命令            | 环境文件              |
-| --------------- | --------------------- |
-| `npm start`     | `.env.development`    |
-| `npm test`      | `.env.test`           |
-| `npm run build` | `.env.production`     |
+业务代码中通过 `process.env` 读取的自定义变量需使用 Taro 约定的 **`TARO_APP_` 前缀**，并在 `global.d.ts` 的 `NodeJS.ProcessEnv` 中补充类型（已有 `TARO_APP_API_BASE_URL`、`TARO_APP_ENV` 示例）。
 
-参考 [`.env.example`](.env.example) 配置：
+[`src/constants/index.ts`](src/constants/index.ts) 中：
 
-- `REACT_APP_ENV`：环境标识
-- `REACT_APP_API_BASE_URL`：API 基础地址，默认 `/api`
+- `TARO_APP_API_BASE_URL`：接口基址，未设置时默认为 `/api`
+- `TARO_APP_ENV`：环境标识，未设置时默认为 `development`
 
-## 开发代理
+具体在本地如何注入（`.env`、CI 环境变量等）请参考 [Taro 环境变量文档](https://docs.taro.zone/docs/env-mode-config)。
 
-开发时 `/api` 请求通过 [src/setupProxy.js](src/setupProxy.js) 转发到后端，默认目标 `http://localhost:8080`。
+## 网络请求
 
-修改代理目标：编辑 `src/setupProxy.js` 中的 `target`，或设置环境变量 `PROXY_TARGET`。
-
-**修改后需重启开发服务器。**
-
-## API 使用
-
-统一通过 `api/request.ts` 发起请求，自动携带 token、统一错误提示。
+统一使用 [`src/api/request.ts`](src/api/request.ts)：基于 `Taro.request`，自动从本地存储读取 `token` 写入 `Authorization`，失败时 `showToast`，401 时清除 `token`。
 
 ```typescript
-import { demoApi } from './api';
+import { demoApi } from '@/api'
 
-// 示范接口（需后端提供 /api/demoApi）
-const list = await demoApi.getDemoList({ page: 1, size: 10 });
-await demoApi.createDemo({ name: '示例' });
-await demoApi.updateDemo(1, { name: '更新' });
-await demoApi.deleteDemo(1);
+// 示例（需后端提供对应 /demoApi 路由）
+const list = await demoApi.getDemoList({ page: 1, size: 10 })
+await demoApi.createDemo({ name: '示例' })
+await demoApi.updateDemo(1, { name: '更新' })
+await demoApi.deleteDemo(1)
 ```
 
-## 添加路由
-
-在 [src/router/routes.tsx](src/router/routes.tsx) 中配置：
-
-```typescript
-import NewPage from '../pages/NewPage';
-
-export const routes: RouteConfig[] = [
-  { path: '/', element: Home, title: '首页' },
-  { path: '/new', element: NewPage, title: '新页面' },
-];
-```
-
-## 使用 Tailwind CSS
-
-在组件中直接使用 Tailwind 的工具类：
-
-```tsx
-function Example() {
-  return (
-    <div className="p-6 max-w-sm mx-auto bg-white rounded-xl shadow-lg">
-      <h2 className="text-xl font-medium text-black">标题</h2>
-      <p className="text-slate-500">内容</p>
-    </div>
-  );
-}
-```
-
-Tailwind CSS 与 Ant Design 可共存，Tailwind 用于自定义布局和微调样式，Ant Design 用于复杂业务组件。
+小程序真机/体验版需在后台配置合法请求域名；H5 开发阶段若存在跨域，需在网关或开发代理侧处理。
 
 ## 工具函数
 
 ```typescript
-import { formatDate, dayjs } from './utils';
+import { formatDate, dayjs } from '@/utils'
 
-formatDate(new Date(), 'YYYY-MM-DD HH:mm:ss');
-dayjs().add(1, 'day').format('YYYY-MM-DD');
+formatDate(new Date(), 'YYYY-MM-DD HH:mm:ss')
+dayjs().add(1, 'day').format('YYYY-MM-DD')
 ```
 
-## 构建与部署
+## 构建与发布
 
 ```bash
-npm run build
+npm run build:weapp   # 或 build:tt / build:h5
 ```
 
-构建产物在 `build/`，可部署到任意静态服务器。生产环境需自行配置 Nginx 等将 `/api` 转发到后端。
+产物位于 `dist/<端类型>/`。小程序端在微信/抖音开发者工具中上传审核；H5 将 `dist/h5/` 部署到静态资源服务器即可（注意配置 `publicPath` 等与线上路径一致，见 `config/index.ts` 中 `h5` 段）。
