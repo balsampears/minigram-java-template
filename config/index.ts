@@ -6,11 +6,10 @@ export default defineConfig<'webpack5'>(async (merge) => {
   const baseConfig: UserConfigExport<'webpack5'> = {
     projectName: 'minigram',
     date: '2026-4-14',
-    designWidth: 375,
+    designWidth: 750,
     deviceRatio: {
       640: 2.34 / 2,
       750: 1,
-      375: 2,
       828: 1.81 / 2,
     },
     sourceRoot: 'src',
@@ -19,7 +18,6 @@ export default defineConfig<'webpack5'>(async (merge) => {
       '@tarojs/plugin-framework-react',
       '@tarojs/plugin-platform-weapp',
       '@tarojs/plugin-platform-tt',
-      '@tarojs/plugin-html',
     ],
     defineConstants: {},
     copy: {
@@ -62,9 +60,6 @@ export default defineConfig<'webpack5'>(async (merge) => {
           },
         },
       },
-    },
-    sass: {
-      data: '@use "@nutui/nutui-react-taro/dist/styles/variables.scss" as *;',
     },
   }
 

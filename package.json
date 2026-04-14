@@ -22,11 +22,9 @@
     "ios >= 8"
   ],
   "dependencies": {
-    "@nutui/nutui-react-taro": "^3.0.19",
     "@tarojs/components": "4.2.0",
     "@tarojs/helper": "4.2.0",
     "@tarojs/plugin-framework-react": "4.2.0",
-    "@tarojs/plugin-html": "4.2.0",
     "@tarojs/plugin-platform-tt": "4.2.0",
     "@tarojs/plugin-platform-weapp": "4.2.0",
     "@tarojs/react": "4.2.0",
@@ -35,7 +33,8 @@
     "@tarojs/taro": "4.2.0",
     "dayjs": "1.11.20",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "react-dom": "^18.3.1",
+    "taro-ui": "^3.3.0"
   },
   "devDependencies": {
     "@babel/plugin-transform-runtime": "^7.29.0",
