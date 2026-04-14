@@ -4,8 +4,8 @@ import Taro from '@tarojs/taro'
 import './index.scss'
 
 export default function IndexPage() {
-  const handleNavigate = () => {
-    Taro.navigateTo({ url: '/pages/about/index' })
+  const handleGoColumns = () => {
+    Taro.switchTab({ url: '/pages/columns/index' })
   }
 
   return (
@@ -16,7 +16,7 @@ export default function IndexPage() {
       </View>
 
       <AtList>
-        <AtListItem title="关于" note="了解更多" arrow="right" onClick={handleNavigate} />
+        <AtListItem title="去栏目看看" note="底部也可切换 Tab" arrow="right" onClick={handleGoColumns} />
       </AtList>
 
       <View className="actions">

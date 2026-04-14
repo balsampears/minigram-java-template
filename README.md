@@ -65,9 +65,13 @@ src/
 ├── components/         # 通用组件
 ├── constants/          # 常量（含 API 基址等）
 ├── hooks/              # 自定义 Hooks
+├── assets/             # 静态资源（如 Tab 图标、占位图）
 ├── pages/              # 页面（每页一个目录 + index.config.ts）
-│   ├── index/
-│   └── about/
+│   ├── index/          # 主页（Tab）
+│   ├── columns/        # 栏目（Tab）
+│   ├── news/           # 资讯（Tab）
+│   ├── mine/           # 我的（Tab）
+│   └── about/          # 关于（非 Tab）
 ├── utils/              # 工具函数
 ├── app.tsx             # 应用入口
 ├── app.config.ts       # 全局配置、页面路由列表
@@ -78,7 +82,13 @@ project.tt.json         # 抖音小程序工程配置
 global.d.ts             # 全局类型（含 `TARO_APP_*` 等）
 ```
 
-路径别名：`@/*` 映射到 `src/*`（见 `tsconfig.json`）。
+路径别名：`@/*` 映射到 `src/*`（见 `tsconfig.json`）。当前 Webpack 未同步该别名，页面内引用静态资源请使用相对路径，或在 [`config/index.ts`](config/index.ts) 中自行配置 `mini.webpackChain` 的 `resolve.alias`。
+
+## 底部 Tab 与路由
+
+全局 [`src/app.config.ts`](src/app.config.ts) 已配置 `tabBar` 四个入口：**主页**、**栏目**、**资讯**、**我的**。非 Tab 页面 **关于**（`pages/about/index`）从「我的」页列表进入。
+
+Tab 图标位于 [`src/assets/tab/`](src/assets/tab/)（约 81×81 PNG，未选中为灰色、选中为蓝色占位图），构建时由 [`config/index.ts`](config/index.ts) 的 `copy.patterns` 复制到产物目录 `assets/tab/`，上线前可替换为正式设计稿。在 Tab 页之间跳转请使用 `Taro.switchTab`。
 
 ## 新增页面
 

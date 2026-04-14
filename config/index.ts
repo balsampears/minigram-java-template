@@ -1,3 +1,4 @@
+import path from 'path'
 import { defineConfig, type UserConfigExport } from '@tarojs/cli'
 import devConfig from './dev'
 import prodConfig from './prod'
@@ -21,7 +22,12 @@ export default defineConfig<'webpack5'>(async (merge) => {
     ],
     defineConstants: {},
     copy: {
-      patterns: [],
+      patterns: [
+        {
+          from: path.join(__dirname, '..', 'src', 'assets', 'tab'),
+          to: path.join('assets', 'tab'),
+        },
+      ],
       options: {},
     },
     framework: 'react',
