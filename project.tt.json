@@ -1,0 +1,13 @@
+{
+  "miniprogramRoot": "./dist/tt/",
+  "projectname": "minigram",
+  "appid": "your_tt_appid",
+  "setting": {
+    "urlCheck": true,
+    "es6": false,
+    "postcss": false,
+    "minified": false
+  },
+  "compileType": "miniprogram",
+  "condition": {}
+}

@@ -1,0 +1,17 @@
+{
+  "miniprogramRoot": "./dist/weapp/",
+  "projectname": "minigram",
+  "description": "MiniGram 小程序",
+  "appid": "touristappid",
+  "setting": {
+    "urlCheck": true,
+    "es6": false,
+    "enhance": false,
+    "compileHotReLoad": false,
+    "postcss": false,
+    "minified": false,
+    "newFeature": true
+  },
+  "compileType": "miniprogram",
+  "condition": {}
+}
